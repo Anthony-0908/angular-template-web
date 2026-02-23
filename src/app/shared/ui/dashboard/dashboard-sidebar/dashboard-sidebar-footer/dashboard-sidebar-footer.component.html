@@ -1,0 +1,38 @@
+<footer [class.p-2]="maximize">
+  <a
+    role="button"
+    class="block cursor-pointer rounded-lg select-none hover:bg-black/5"
+    (click)="!maximize && clickAvatar.emit()"
+  >
+    <div
+      class="relative flex flex-row items-center transition-all"
+      [class.p-2]="maximize"
+      [class.pe-4]="maximize"
+    >
+      <div
+        class="flex items-center justify-center bg-primary text-sm text-white transition-all"
+        [class.size-14]="!maximize"
+        [class.size-10]="maximize"
+        [class.rounded-lg]="maximize"
+      >
+        {{ user.firstName | initial }}
+      </div>
+      <div
+        class="relative left-2 min-w-0 flex-1 transition-opacity duration-100"
+      >
+        <h1
+          class="truncate text-sm transition-opacity delay-100"
+          [class.opacity-0]="!maximize"
+        >
+          {{ user.firstName }}
+        </h1>
+        <p
+          class="truncate text-sm text-muted-color transition-opacity delay-200"
+          [class.opacity-0]="!maximize"
+        >
+          {{ user.role }}
+        </p>
+      </div>
+    </div>
+  </a>
+</footer>

@@ -1,0 +1,59 @@
+<app-list-layout 
+  title="User List" 
+  subtitle="View and manage all registered users in the system" 
+  placeholder="Search for name, company and contact..."
+  [(layout)]="layout"
+  [actions]="actions"
+  [search]="store.usersFilters().search"
+  (searchChange)="store.usersSetFilters({ search: $event })"
+>
+  <ng-template #table>
+    <app-table
+      [columns]="columns"
+      [data]="store.usersData() ?? []"
+      [isLoading]="store.usersIsLoading()"
+      [hasSelector]="true"
+    >
+      <ng-template #row let-user>
+        <td>
+          <p class="text-black">{{ user.name }}</p>
+          <small class="text-sm text-muted-color">{{ user.role }}</small>
+        </td>
+        <td>
+          <p class="text-black">{{ user.company }}</p>
+        </td>
+        <td>
+          <p class="text-black">{{ user.phone }}</p>
+        </td>
+        <td>
+          <p-button
+            severity="secondary"
+            [text]="true"
+            [icon]="'dots-three' | phosphoricon"
+            (click)="menu.toggle($event)"
+          />
+        </td>
+      </ng-template>
+    </app-table>
+  </ng-template>
+  <ng-template #list>
+    @for (user of store.usersData(); track user.id) {
+      <div class="flex flex-row justify-between items-center py-4 rounded-md">
+        <div class="flex flex-row items-center">
+          <div class="size-14 bg-primary flex items-center justify-center text-white">KM</div>
+          <div>
+            <h1>{{ user.name }}</h1>
+            <p class="text-sm text-muted-color">{{ user.role }}</p>
+          </div>
+        </div>
+        <p-button
+          severity="secondary"
+          [text]="true"
+          [icon]="'dots-three-vertical' | phosphoricon"
+          (click)="menu.toggle($event)"
+        />
+      </div>
+    }
+  </ng-template>
+</app-list-layout>
+<p-menu #menu appendTo="body" [model]="items" [popup]="true" />

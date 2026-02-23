@@ -1,0 +1,28 @@
+<aside class="relative flex h-full flex-col overflow-hidden bg-white">
+  <ng-scrollbar
+    class="flex-1"
+    visibility="hover"
+    appearance="compact"
+    orientation="vertical"
+    trackScrollDuration="10"
+  >
+    <div class="flex flex-col">
+      @for (item of items; track item) {
+        <div [class.border-b]="!$last" [class.border-surface-300]="!$last">
+          <app-dashboard-sidebar-item
+            [level]="0"
+            [item]="item"
+            [maximize]="maximize"
+            [openItems]="openItems"
+            (toggle)="toggleItem.emit($event)"
+          />
+        </div>
+      }
+    </div>
+  </ng-scrollbar>
+  <app-dashboard-sidebar-footer
+    [user]="user"
+    [maximize]="maximize"
+    (clickAvatar)="toggle.emit()"
+  />
+</aside>

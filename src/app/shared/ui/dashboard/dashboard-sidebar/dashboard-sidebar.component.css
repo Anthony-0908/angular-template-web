@@ -1,0 +1,22 @@
+@keyframes squash {
+  0% {
+    transform: scale(1, 1);
+  }
+  20% {
+    transform: scale(0.3, 0.3);
+  } /* squash super tiny */
+  50% {
+    transform: scale(1.2, 0.8);
+  } /* overshoot/stretch */
+  80% {
+    transform: scale(0.95, 1.05);
+  } /* settle back */
+  100% {
+    transform: scale(1, 1);
+  } /* normal size */
+}
+
+.animate-squash {
+  animation: squash 1s forwards;
+  animation-delay: 0.2s; /* wait a bit before starting */
+}

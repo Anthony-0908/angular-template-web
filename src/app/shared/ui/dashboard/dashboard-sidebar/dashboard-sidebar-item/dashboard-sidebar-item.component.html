@@ -1,0 +1,72 @@
+@if (item.children?.length) {
+  <button
+    pRipple
+    type="button"
+    class="flex w-full cursor-pointer flex-row items-center text-left text-sm select-none hover:bg-black/5"
+    [class.font-semibold]="level === 0 || item.children?.length"
+    (click)="toggle.emit(item)"
+  >
+    <div class="flex size-14 items-center justify-center">
+      <app-phosphor-icon
+        variant="duotone"
+        [name]="item.icon"
+        [class.opacity-0]="!item.icon"
+      />
+    </div>
+    <div
+      class="flex flex-1 items-center overflow-hidden transition-all duration-400"
+    >
+      <span
+        class="flex-1 shrink-0 overflow-hidden text-nowrap text-ellipsis whitespace-nowrap"
+        >{{ item.label }}</span
+      >
+      <div class="flex size-14 items-center justify-center">
+        <app-phosphor-icon
+          name="caret-right"
+          class="shrink-0 whitespace-nowrap"
+          [class.rotate-90]="isOpen"
+          [class.opacity-0]="!item.children?.length"
+        />
+      </div>
+    </div>
+  </button>
+}
+@if (!item.children?.length) {
+  <a
+    pRipple
+    role="button"
+    class="flex w-full cursor-pointer flex-row items-center text-left text-sm select-none hover:bg-black/5"
+    routerLinkActive="bg-black/5"
+    [routerLink]="item.route"
+    [class.pointer-events-none]="!item.route"
+    [class.text-muted-color]="!item.route"
+    (click)="toggle.emit(item)"
+  >
+    <div class="flex size-14 items-center justify-center">
+      <app-phosphor-icon [name]="item.icon" [class.opacity-0]="!item.icon" />
+    </div>
+    <span
+      class="flex-1 shrink-0 overflow-hidden text-nowrap text-ellipsis whitespace-nowrap"
+    >
+      {{ item.label }}
+    </span>
+  </a>
+}
+@if (item.children?.length) {
+  <div
+    #itemTpl
+    class="overflow-hidden transition-all duration-300"
+    [class.max-h-0]="!isOpen"
+    [class.max-h-[1000px]]="isOpen"
+  >
+    @for (subitem of item.children; track subitem) {
+      <app-dashboard-sidebar-item
+        [item]="subitem"
+        [level]="level + 1"
+        [maximize]="maximize"
+        [openItems]="openItems"
+        (toggle)="toggle.emit($event)"
+      />
+    }
+  </div>
+}

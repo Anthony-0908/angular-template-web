@@ -1,0 +1,22 @@
+/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+@plugin 'tailwindcss-primeui';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+[class^='ph'],
+[class*=' ph-'] {
+  position: relative;
+  top: 0.05rem;
+  font-size: 1.5em;
+}
+
+.p-datatable-mask {
+  @apply hidden!;
+}
+.p-paginator {
+  @apply rounded-none!;
+}
+.p-sortable-column-icon {
+  @apply relative! top-0.5! text-[0.75rem]!;
+}

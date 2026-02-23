@@ -1,0 +1,82 @@
+<div
+  class="mb-4 flex flex-row justify-between rounded-md bg-white px-8 py-4 shadow-sm"
+>
+  <div class="flex flex-row items-center gap-4">
+    <h1 class="text-2xl">Overview</h1>
+  </div>
+  <div class="flex flex-row items-center gap-2">
+    <p-button label="Add Widget" [icon]="'plus' | phosphoricon" />
+    <p-button
+      severity="secondary"
+      [icon]="'arrows-counter-clockwise' | phosphoricon"
+      [text]="true"
+    />
+  </div>
+</div>
+<div class="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+  <app-kpi-card
+    icon="users"
+    label="Headcount"
+    severity="primary"
+    delta="4%"
+    value="1234"
+    format="decimal"
+  />
+  <app-kpi-card
+    icon="user-minus"
+    label="Attrition"
+    value="4"
+    format="decimal"
+    delta="4%"
+    severity="danger"
+  />
+  <app-kpi-card
+    icon="user-plus"
+    label="New Hires"
+    format="decimal"
+    value="16"
+    delta="4%"
+    severity="success"
+  />
+  <app-kpi-card
+    label="Open Roles"
+    value="51"
+    icon="suitcase"
+    format="decimal"
+    severity="info"
+    delta="4%"
+  />
+</div>
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+  <div class="rounded-md bg-white p-4 shadow-sm">
+    <header>
+      <h1 class="text-xl">Revenue</h1>
+    </header>
+    <div id="chart">
+      <apx-chart
+        [series]="chartOptions.series"
+        [chart]="chartOptions.chart"
+        [xaxis]="chartOptions.xaxis"
+        [stroke]="chartOptions.stroke"
+        [tooltip]="chartOptions.tooltip"
+        [dataLabels]="chartOptions.dataLabels"
+      ></apx-chart>
+    </div>
+  </div>
+  <div class="rounded-md bg-white p-4 shadow-sm">
+    <header>
+      <h1 class="text-xl">Recruitments</h1>
+    </header>
+    <div id="charX">
+      <apx-chart
+        [series]="chartOptionsX.series"
+        [chart]="chartOptionsX.chart"
+        [dataLabels]="chartOptionsX.dataLabels"
+        [plotOptions]="chartOptionsX.plotOptions"
+        [xaxis]="chartOptionsX.xaxis"
+        [title]="chartOptionsX.title"
+        [legend]="chartOptionsX.legend"
+      ></apx-chart>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+{
+  "singleQuote": true,
+  "semi": false,
+  "tabWidth": 2,
+  "plugins": [
+    "@trivago/prettier-plugin-sort-imports",
+    "prettier-plugin-tailwindcss"
+  ],
+  "importOrder": [
+    "^lodash",
+    "^rxjs",
+    "^@angular/(.*)$",
+    "^primeng/(.*)$",
+    "^@ngxpert/(.*)$",
+    "^@ngx-scrollbar/(.*)$",
+    "^@core/(.*)$",
+    "^@data/(.*)$",
+    "^@domain/(.*)$",
+    "^@ui/(.*)$",
+    "^@shared/(.*)$",
+    "^[./]"
+  ],
+  "importOrderSeparation": true,
+  "importOrderSortSpecifiers": true,
+  "importOrderParserPlugins": ["typescript", "decorators-legacy"],
+  "tailwindStylesheet": "./src/styles.css",
+  "tailwindPreserveWhitespace": true,
+  "tailwindPreserveDuplicates": true
+}
